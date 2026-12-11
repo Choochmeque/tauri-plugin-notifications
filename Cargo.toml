@@ -51,7 +51,7 @@ tokio = { version = "1", default-features = false, features = ["sync", "macros",
 uuid = { version = "1", default-features = false, features = ["v4", "fast-rng"], optional = true }
 
 [target.'cfg(target_os = "windows")'.dependencies]
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "ApplicationModel",
     "Data_Xml_Dom",
     "Foundation",
@@ -66,7 +66,7 @@ windows = { version = "0.62", features = [
 # The `#[implement]` macro from `windows::core::implement` emits `::windows_core::*`
 # absolute paths, so `windows-core` must be a direct dependency, not just
 # transitive through `windows`.
-windows-core = "0.62"
+windows-core = "0.101"
 # Used to parse user-supplied CLSID strings (accepts braced, unbraced, and
 # hyphen-less forms) before converting to `windows::core::GUID` via raw bits.
 uuid = { version = "1", default-features = false }

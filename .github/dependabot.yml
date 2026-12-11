@@ -10,7 +10,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-      
+    groups:
+      windows:
+        patterns:
+          - "windows"
+          - "windows-*"
+
   # Enable version updates for rust (example project)
   - package-ecosystem: "cargo"
     directory: "/examples/notifications-demo/src-tauri/"
