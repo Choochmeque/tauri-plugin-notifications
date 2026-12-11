@@ -921,13 +921,15 @@ fn unix_to_windows_datetime(time: time::OffsetDateTime) -> crate::Result<DateTim
         .to_raw()
         .try_into()
         .map_err(|_| crate::Error::Io(std::io::Error::other("Schedule date out of range")))?;
-    Ok(DateTime { UniversalTime: raw })
+    Ok(DateTime {
+        universal_time: raw,
+    })
 }
 
 /// Convert Windows `DateTime` (FILETIME) back to Unix timestamp.
 fn windows_datetime_to_unix(dt: DateTime) -> crate::Result<time::OffsetDateTime> {
     let raw: u64 = dt
-        .UniversalTime
+        .universal_time
         .try_into()
         .map_err(|_| crate::Error::Io(std::io::Error::other("DateTime out of range")))?;
     let utc = time::UtcDateTime::try_from(FileTime::new(raw))
@@ -1217,7 +1219,10 @@ mod tests {
     fn test_unix_to_windows_datetime_epoch() {
         let result = unix_to_windows_datetime(time::OffsetDateTime::UNIX_EPOCH)
             .expect("Failed to convert Unix epoch");
-        assert_eq!(i128::from(result.UniversalTime), WINDOWS_EPOCH_OFFSET_TICKS);
+        assert_eq!(
+            i128::from(result.universal_time),
+            WINDOWS_EPOCH_OFFSET_TICKS
+        );
     }
 
     #[test]
@@ -1227,7 +1232,7 @@ mod tests {
 
         let unix_nanos = 946_684_800i128 * 1_000_000_000;
         let expected = (unix_nanos / 100) + WINDOWS_EPOCH_OFFSET_TICKS;
-        assert_eq!(i128::from(result.UniversalTime), expected);
+        assert_eq!(i128::from(result.universal_time), expected);
     }
 
     #[test]
