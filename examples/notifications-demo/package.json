@@ -24,7 +24,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.2.0",
     "@tauri-apps/cli": "^2",
     "svelte": "^5.57.1",
-    "svelte-check": "^4.7.3",
+    "svelte-check": "^4.8.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.2",
     "@choochmeque/tauri-windows-bundle": "^0.2.0"
